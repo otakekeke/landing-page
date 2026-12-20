@@ -94,12 +94,14 @@ assert.ok(!z.includes('\r'),'zaiko.html: CRLF');
 for (const [name,html] of documents) assert.ok(!html.includes('zaiko.html'),`${name}: links to zaiko.html`);}
 // 2026-11-18: the case of Rehabilitation Athletic (jirei.html + the top page's #case). Allowed by the facility: its name, screens with fictional names, and its words.
 // The words must stay exactly as given, no numbers may be added to the case (the facility gave none), and the consent and "remade with fictional people" notes must be shown.
-{const {VOICE,CONSENT,REMADE,SHOTS}=await import('../site/jirei.mjs');const j=documents.get('jirei.html'),home=documents.get('index.html');
+// 2026-12-20 the owner decided to show the facility's own stopwatch measurement (26 hours a month) as a fact, kept apart from the words. Only that sentence may carry a number.
+{const {VOICE,CONSENT,REMADE,SHOTS,FACT,HOW}=await import('../site/jirei.mjs');const j=documents.get('jirei.html'),home=documents.get('index.html');
 const main=j.slice(j.indexOf('<main'),j.indexOf('</main>'));const text=main.replace(/<[^>]+>/g,' ');
-for(const t of [VOICE,CONSENT,REMADE,'いただいた言葉のまま']) assert.ok(text.includes(t),`jirei.html: ${t.slice(0,20)}`);
-for(const t of [VOICE,'リハビリアスレチックの了承をいただいて','架空の利用者・職員で作り直したもの','href="jirei.html"','毎日使われています','14の画面']) assert.ok(home.includes(t),`index.html case: ${t.slice(0,20)}`);
+for(const t of [VOICE,CONSENT,REMADE,'いただいた言葉のまま',FACT,HOW]) assert.ok(text.includes(t),`jirei.html: ${t.slice(0,20)}`);
+for(const t of [VOICE,CONSENT,FACT,HOW,'リハビリアスレチックの了承をいただいて','架空の利用者・職員で作り直したもの','href="jirei.html"','毎日使われています','14の画面']) assert.ok(home.includes(t),`index.html case: ${t.slice(0,20)}`);
 assert.ok(!home.includes('施設名は伏せています'),'index.html: the facility is named now');
-const caseText=text.replace(VOICE,'');assert.doesNotMatch(caseText,/[0-9０-９]+\s*(分|時間|％|%|円|人|件|割|倍|か月|ヶ月|年|日間|回)/,'jirei.html: a number was added to the case');
+assert.ok(!VOICE.includes('26'),'jirei: the number must not be mixed into the words');
+const caseText=text.replace(VOICE,'').split(FACT).join('');assert.doesNotMatch(caseText,/[0-9０-９]+\s*(分|時間|％|%|円|人|件|割|倍|か月|ヶ月|年|日間|回)/,'jirei.html: a number was added to the case');
 assert.equal(SHOTS.length,6,'jirei.html: six screens');
 for(const s of SHOTS){assert.ok(j.includes(`src="assets/jirei/${s.id}.png" width="760" height="${s.h}" alt="${s.alt}"`),`jirei.html: image ${s.id}`);await fs.access(path.join(root,'assets/jirei',s.id+'.png'));}
 assert.ok(j.includes('assets/jirei.css'),'jirei.html: page stylesheet');

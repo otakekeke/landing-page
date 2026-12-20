@@ -456,6 +456,8 @@ details[open]>summary .disclosure-sign:after{transform:rotate(0deg)}
 .case-voice figcaption{margin-top:20px;font-size:15px;font-weight:700;line-height:1.7}
 .case-voice figcaption small{display:block;font-size:14px;font-weight:500;color:#dfe6d6}
 .case-voice .case-more{margin-top:24px;font-size:15px}
+.case-fact{margin-top:14px;padding:16px 22px;border-radius:12px;background:var(--white);border:1px solid #9aa98a;font-size:15px;line-height:1.85;color:var(--ink)}
+.case-fact span{display:block;margin-bottom:2px;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
 @media(max-width:900px){.case-feature{grid-template-columns:1fr;gap:20px}}
 @media(max-width:600px){.case-voice{padding:40px 22px 26px}.case-voice blockquote p{font-size:18px}}
 /* 実例の芯の一言と「押して確かめる」（2026-11-19 本人「凄さがめっちゃわかるようにして」。押す部品は assets/jirei-try.css） */
