@@ -89,7 +89,7 @@ const voice = `<div class="jr-voice-grid">
   </figure>
   <div class="jr-before-after">
     <div class="jr-ba jr-before"><p class="jr-ba-h">前は</p><p>実施記録とお休みは紙でした。紙に書いてから、ソフトに打ち直していました。</p></div>
-    <div class="jr-ba jr-after"><p class="jr-ba-h">作った物</p><p>利用者・曜日の予定・お休み・振替を一度入れると、その日のバイタル表・送迎表・実施記録に、その日来る方が並ぶアプリ。請求は今までどおり介護ソフトで。</p></div>
+    <div class="jr-ba jr-after"><p class="jr-ba-h">作った物</p><p>利用者・曜日の予定・お休み・振替を一度入れると、その日のバイタル表・送迎表・実施記録に、その日来る方が並ぶアプリ。請求は、介護ソフトの側に残しました。</p></div>
     <div class="jr-ba jr-fact"><p class="jr-ba-h">施設で測った時間</p><p>${FACT}${HOW}</p></div>
   </div>
 </div>`;
@@ -98,7 +98,7 @@ const voice = `<div class="jr-voice-grid">
 const points = `<section class="jr-points-sec" aria-label="この事例の要点"><div class="container"><ol class="jr-points">
   <li><p class="jr-point-k"><span class="jr-point-n" aria-hidden="true">1</span>入れるのは一度</p><p>お休みも振替も、一か所に入れるだけです。ほかの表で、入れ直しません。</p></li>
   <li><p class="jr-point-k"><span class="jr-point-n" aria-hidden="true">2</span>ほかの表に、そろって出る</p><p>バイタル表・送迎表・実施記録に、その日来る方が並びます。印を付けた記録は、申し送りへ。</p></li>
-  <li><p class="jr-point-k"><span class="jr-point-n" aria-hidden="true">3</span>この施設の仕事の形で</p><p>曜日ごとの予定、送迎の車、施術の項目まで、この施設のやり方のままです。請求は今までどおり介護ソフトで。</p></li>
+  <li><p class="jr-point-k"><span class="jr-point-n" aria-hidden="true">3</span>この施設の仕事の形で</p><p>曜日ごとの予定、送迎の車、施術の項目まで、この施設のやり方のままです。請求は、今の介護ソフトのままです。</p></li>
 </ol></div></section>`;
 
 // 紙からアプリにして、できるようになった事（2026-11-19 本人「紙で記録していたのを、デジタルにしたことで、一括入力やコピペなどが簡単に…
@@ -111,7 +111,7 @@ export const GAIN = [
 ];
 const gain = `<ol class="jr-points jr-gain">${GAIN.map(([k, p], i) => `<li><p class="jr-point-k"><span class="jr-point-n" aria-hidden="true">${i + 1}</span>${k}</p><p>${p}</p></li>`).join('')}</ol>`;
 
-const shots = `<p class="jr-remade">${REMADE}<span class="jr-tap">画像を押すと、大きく開きます。</span></p>
+const shots = `<p class="jr-remade">下の 6 つの画面は、実際の画面を、架空の利用者・職員で作り直したものです。<span class="jr-tap">画像を押すと、大きく開きます。</span></p>
 <ol class="jr-shots">${SHOTS.map(s=>`
   <li class="jr-shot" id="screen-${s.id}">
     <a class="jr-shot-img" href="assets/jirei/${s.id}.png" aria-label="${s.name}の画面を大きく開く"><img src="assets/jirei/${s.id}.png" width="760" height="${s.h}" alt="${s.alt}"></a>
