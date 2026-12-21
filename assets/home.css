@@ -449,17 +449,24 @@ details[open]>summary .disclosure-sign:after{transform:rotate(0deg)}
 .case-shot{display:block;border-radius:10px;overflow:hidden;background:#eceff1;box-shadow:0 1px 2px rgba(38,62,48,.14),0 14px 36px rgba(38,62,48,.14);transition:transform .18s ease}
 .case-shot:hover{transform:translateY(-3px)}
 .case-shot img{display:block;width:100%;height:auto}
-.case-voice{position:relative;padding:46px 40px 34px;border-radius:14px;background:var(--ink);color:var(--white);overflow:hidden}
-.case-voice::before{content:'“';position:absolute;left:24px;top:-12px;font-family:Georgia,var(--serif);font-size:120px;line-height:1;color:var(--lime);opacity:.45}
-.case-voice blockquote{position:relative;margin:0}
-.case-voice blockquote p{font-family:var(--serif);font-size:clamp(19px,1.9vw,24px);font-weight:600;line-height:1.95;color:var(--white);letter-spacing:.03em}
-.case-voice figcaption{margin-top:20px;font-size:15px;font-weight:700;line-height:1.7}
-.case-voice figcaption small{display:block;font-size:14px;font-weight:500;color:#dfe6d6}
-.case-voice .case-more{margin-top:24px;font-size:15px}
-.case-fact{margin-top:14px;padding:16px 22px;border-radius:12px;background:var(--white);border:1px solid #9aa98a;font-size:15px;line-height:1.85;color:var(--ink)}
-.case-fact span{display:block;margin-bottom:2px;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
-@media(max-width:900px){.case-feature{grid-template-columns:1fr;gap:20px}}
-@media(max-width:600px){.case-voice{padding:40px 22px 26px}.case-voice blockquote p{font-size:18px}}
+.case-side{display:flex;flex-direction:column}
+/* ご感想（2026-12-20 夜 本人「口コミがなんだか軽く見える…重厚な感じで」）：大きな “ の印と色の箱をやめ、上の太い線・明朝の大きな字・「」で、施設の責任者の言葉として組む。字は 1 字も変えない */
+.case-voice{margin:0;padding:30px 0 0;border-top:2px solid var(--ink)}
+.case-voice blockquote{margin:0}
+.case-voice blockquote p{margin:0;padding-left:1em;text-indent:-1em;font-family:var(--serif);font-size:clamp(20px,1.85vw,25px);font-weight:600;line-height:1.95;letter-spacing:.04em;color:var(--ink);word-break:auto-phrase;text-wrap:pretty}
+.case-voice figcaption{display:flex;flex-direction:column;gap:2px;margin-top:22px;padding-left:1em}
+.case-by{word-break:keep-all;font-size:16px;font-weight:700;letter-spacing:.06em;line-height:1.6}
+.case-by::before{content:'';display:inline-block;width:28px;height:1px;margin-right:12px;vertical-align:middle;background:var(--ink)}
+.case-by-meta{word-break:auto-phrase;padding-left:40px;font-size:14px;line-height:1.7;color:var(--muted)}
+/* 施設で測った時間：ご感想と分けた事実。「月26時間」だけを大きく（字は facts.json のまま） */
+.case-fact{margin-top:30px;padding-top:20px;border-top:1px solid #b9c2ae}
+.case-fact-k{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+.case-fact-v{margin:0;font-size:17px;font-weight:600;line-height:1.8;color:var(--ink);word-break:auto-phrase}
+.case-fact-v strong{font-family:var(--serif);font-size:32px;font-weight:600;letter-spacing:.02em;line-height:1.3;margin:0 .1em;white-space:nowrap}
+.case-fact-how{margin:4px 0 0;font-size:14px;line-height:1.75;color:var(--muted)}
+.case-side .case-more{align-self:flex-start;margin-top:26px;font-size:14px}
+@media(max-width:900px){.case-feature{grid-template-columns:1fr;gap:28px}}
+@media(max-width:600px){.case-voice{padding-top:24px}.case-voice blockquote p{font-size:19px;line-height:1.9}.case-by-meta{padding-left:0}.case-fact-v strong{font-size:28px}}
 /* 実例の芯の一言と「押して確かめる」（2026-11-19 本人「凄さがめっちゃわかるようにして」。押す部品は assets/jirei-try.css） */
 .case-claim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 48px;align-items:end;margin:0 0 28px;padding:36px 0 32px;border-top:2px solid var(--ink)}
 .case-claim-big{font-family:var(--serif);font-size:clamp(28px,3.6vw,46px);font-weight:600;line-height:1.5;letter-spacing:.01em;color:var(--ink)}

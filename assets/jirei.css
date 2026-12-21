@@ -28,19 +28,27 @@
 .jr-page .jr-try-intro { margin:-16px 0 24px; font-size:16px; }
 
 /* 01 ご感想 */
-.jr-voice-grid { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:28px; align-items:stretch; }
-.jr-voice { position:relative; display:flex; flex-direction:column; justify-content:center; padding:56px 48px 44px; border-radius:14px; background:var(--ink); color:var(--white); overflow:hidden; }
-.jr-voice::before { content:'“'; position:absolute; left:28px; top:-14px; font-family:Georgia,var(--serif); font-size:150px; line-height:1; color:var(--lime); opacity:.45; }
-.jr-voice blockquote { position:relative; margin:0; }
-.jr-voice blockquote p { font-family:var(--serif); font-size:clamp(21px,2.3vw,29px); font-weight:600; line-height:1.95; color:var(--white); letter-spacing:.03em; }
-.jr-voice figcaption { margin-top:30px; padding-top:18px; border-top:1px solid rgba(255,254,250,.32); font-size:16px; font-weight:700; line-height:1.7; }
-.jr-voice figcaption small { display:block; margin-top:2px; font-size:14px; font-weight:500; color:#dfe6d6; }
-.jr-before-after { display:grid; gap:16px; }
-.jr-ba { padding:26px 28px; border-radius:14px; background:var(--white); border:1px solid #9aa98a; }
-.jr-after { border:2px solid var(--ink); }
-.jr-page .jr-ba-h { margin-bottom:8px; font-size:14px; font-weight:700; letter-spacing:.1em; color:var(--muted); }
-.jr-page .jr-after .jr-ba-h { color:var(--ink); }
-.jr-ba p:not(.jr-ba-h) { font-size:16px; line-height:1.95; color:var(--ink); }
+.jr-case { padding-top:34px; border-top:2px solid var(--ink); }
+/* ご感想（2026-12-20 夜 本人「口コミがなんだか軽く見える…重厚な感じで」）：色の箱と大きな “ の印をやめ、明朝の大きな字・「」・名乗りで組む。字は 1 字も変えない */
+.jr-voice { margin:0 0 44px; max-width:880px; }
+.jr-voice blockquote { margin:0; }
+.jr-voice blockquote p { margin:0; padding-left:1em; text-indent:-1em; font-family:var(--serif); font-size:clamp(22px,2.4vw,31px); font-weight:600; line-height:1.9; letter-spacing:.04em; color:var(--ink); word-break:auto-phrase; text-wrap:pretty; }
+.jr-voice figcaption { display:flex; flex-direction:column; gap:2px; margin-top:26px; padding-left:1em; }
+.jr-by { word-break:keep-all; font-size:17px; font-weight:700; letter-spacing:.06em; line-height:1.6; }
+.jr-by::before { content:''; display:inline-block; width:32px; height:1px; margin-right:14px; vertical-align:middle; background:var(--ink); }
+.jr-by-meta { word-break:auto-phrase; padding-left:46px; font-size:15px; line-height:1.7; color:var(--muted); }
+/* 施設の概要（冊子 11 ページの「施設のプロフィール」と同じ並び）と、施設で測った時間 */
+.jr-case-detail { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:28px 56px; padding-top:30px; border-top:1px solid #b9c2ae; }
+.jr-profile { margin:0; }
+.jr-profile div { display:grid; grid-template-columns:6.5em 1fr; gap:0 18px; padding:11px 0; border-bottom:1px solid var(--line); }
+.jr-profile div:first-child { padding-top:0; }
+.jr-profile dt { font-size:14px; font-weight:700; letter-spacing:.08em; color:var(--muted); line-height:1.9; }
+.jr-profile dd { margin:0; font-size:16px; line-height:1.9; color:var(--ink); }
+.jr-page .jr-fact-k { margin:0 0 6px; font-size:14px; font-weight:700; letter-spacing:.12em; color:var(--muted); }
+.jr-page .jr-fact-v { margin:0; font-size:18px; font-weight:600; line-height:1.85; color:var(--ink); word-break:auto-phrase; }
+.jr-fact-v strong { font-family:var(--serif); font-size:38px; font-weight:600; letter-spacing:.02em; line-height:1.3; margin:0 .1em; white-space:nowrap; }
+.jr-page .jr-fact-how { margin:8px 0 0; font-size:15px; line-height:1.8; color:var(--muted); }
+.jr-page .jr-voice-note { margin-top:26px; font-size:14px; line-height:1.8; color:var(--muted); }
 
 /* 03 使っている画面（画像と説明を交互に） */
 .jr-page .jr-remade { margin:-20px 0 40px; font-size:14px; }
@@ -68,10 +76,9 @@
 .jr-next .mihon-cta { margin-top:0; }
 
 @media(max-width:900px) {
-  .jr-voice-grid { grid-template-columns:1fr; }
+  .jr-case-detail { grid-template-columns:1fr; }
   .jr-points { grid-template-columns:1fr; gap:12px; }
   .jr-points-sec { padding-bottom:48px; }
-  .jr-voice { padding:48px 32px 36px; }
   .jr-shot, .jr-shot:nth-child(even) { grid-template-columns:1fr; gap:22px; }
   .jr-shot:nth-child(even) .jr-shot-img { order:0; }
   .jr-shots { gap:60px; }
@@ -81,10 +88,12 @@
 }
 @media(max-width:650px) {
   .jr-page .sub-hero .sub-lead { font-size:16px; }
-  .jr-voice { padding:44px 22px 30px; border-radius:12px; }
-  .jr-voice::before { left:14px; font-size:120px; }
+  .jr-case { padding-top:26px; }
+  .jr-voice { margin-bottom:34px; }
   .jr-voice blockquote p { font-size:20px; line-height:1.9; }
-  .jr-ba { padding:20px; }
+  .jr-by-meta { padding-left:0; }
+  .jr-profile div { grid-template-columns:5em 1fr; gap:0 12px; }
+  .jr-fact-v strong { font-size:30px; }
   .jr-page .jr-remade { margin:-12px 0 28px; }
   .jr-screens li { font-size:15px; padding:8px 14px; }
   .jr-next { padding:44px 0 52px; }

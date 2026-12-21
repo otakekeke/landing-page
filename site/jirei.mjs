@@ -15,6 +15,16 @@ export const CONSENT = '施設のお名前とご感想は、リハビリアス�
 export const FACT = '利用者さんの予定の書き写しが、月26時間減りました。';
 export const HOW = '施設の方がストップウォッチで測った、ひと月の時間です。';
 export const REMADE = '画面は、実際の画面を、架空の利用者・職員で作り直したものです。';
+// ご感想の方の名乗り（2026-12-20 夜 本人「ちゃんとした施設のちゃんとした管理者の人のちゃんとした意見なのに…重厚な感じで」）。
+// 前は「リハビリアスレチックの方」。立場の出どころは本人の 12/20 の言葉（記録は「窓口の方」）。トップ（index.html）と冊子・チラシも同じ字。
+export const BY = 'リハビリアスレチック　管理者';
+export const BY_META = '通所介護（デイサービス）・神奈川県相模原市';
+// 使っている期間（2026-12-21 本人「LPと口コミはそのおすすめですすめておけ」＝おすすめの「使っている期間を書く」）。日が経っても古くならないよう、始めた月で書く。
+// 出どころは本人の話「10/16 の時点で 11 か月使われ続けている」（takenoko-knowledge の strategy/current/タケノコの社会的な意義_考察.md・サービス・料金方針_2026-09.md）から計算した月で、本人の確認待ち。
+// 事例に足してよい数字は FACT とこの行だけ（scripts/check_site.mjs）。トップ（index.html）と冊子・チラシ（facts.json「事例_リハビリアスレチック_使い始め」）も同じ字。
+export const SINCE = '2025年11月から使用';
+// FACT の「月26時間」だけを大きく組む（字は FACT のまま。scripts/check_site.mjs はタグを外した文で FACT を確かめる）
+export const FACT_HTML = FACT.replace('月26時間', '<strong>月26時間</strong>');
 
 // 6 つの画面（冊子の 14〜19 ページと同じ順・同じ文）。h は画像の高さ（幅 760 の時）
 export const SHOTS = [
@@ -82,17 +92,23 @@ export const TRY = `<div class="jr-try" data-try>
 
 const section = (id, kicker, title, body, tint = false) => `<section class="section sub-section${tint ? ' sub-tint' : ''}" id="${id}"><div class="container"><div class="section-heading"><p class="eyebrow">${kicker}</p><h2>${title}</h2></div>${body}</div></section>`;
 
-const voice = `<div class="jr-voice-grid">
+const voice = `<div class="jr-case">
   <figure class="jr-voice">
-    <blockquote><p>${VOICE}</p></blockquote>
-    <figcaption>リハビリアスレチックの方<small>いただいた言葉のまま載せています。</small></figcaption>
+    <blockquote><p>「${VOICE}」</p></blockquote>
+    <figcaption><span class="jr-by">${BY}</span><span class="jr-by-meta">${BY_META}</span><span class="jr-by-meta">${SINCE}</span></figcaption>
   </figure>
-  <div class="jr-before-after">
-    <div class="jr-ba jr-before"><p class="jr-ba-h">前は</p><p>実施記録とお休みは紙でした。紙に書いてから、ソフトに打ち直していました。</p></div>
-    <div class="jr-ba jr-after"><p class="jr-ba-h">作った物</p><p>利用者・曜日の予定・お休み・振替を一度入れると、その日のバイタル表・送迎表・実施記録に、その日来る方が並ぶアプリ。請求は、介護ソフトの側に残しました。</p></div>
-    <div class="jr-ba jr-fact"><p class="jr-ba-h">施設で測った時間</p><p>${FACT}${HOW}</p></div>
+  <div class="jr-case-detail">
+    <dl class="jr-profile">
+      <div><dt>施設名</dt><dd>リハビリアスレチック</dd></div>
+      <div><dt>種別</dt><dd>通所介護（デイサービス）</dd></div>
+      <div><dt>所在地</dt><dd>神奈川県相模原市</dd></div>
+      <div><dt>前は</dt><dd>実施記録とお休みは紙でした。紙に書いてから、ソフトに打ち直していました。</dd></div>
+      <div><dt>作った物</dt><dd>利用者・曜日の予定・お休み・振替を一度入れると、その日のバイタル表・送迎表・実施記録に、その日来る方が並ぶアプリ。請求は、介護ソフトの側に残しました。</dd></div>
+    </dl>
+    <div class="jr-fact"><p class="jr-fact-k">施設で測った時間</p><p class="jr-fact-v">${FACT_HTML}</p><p class="jr-fact-how">${HOW}</p></div>
   </div>
-</div>`;
+</div>
+<p class="jr-voice-note">ご感想は、いただいた言葉のまま載せています。</p>`;
 
 // 何が違うのか（3 つ）。どれも、この施設で作った物の事実だけ。数字は足さない（画面の数は実際に数えた数）。
 const points = `<section class="jr-points-sec" aria-label="この事例の要点"><div class="container"><ol class="jr-points">
@@ -132,7 +148,7 @@ export const jirei = {
   styles:['assets/jirei.css','assets/jirei-try.css'], scripts:['assets/jirei-try.js'], bodyClass:'jr-page',
   body: points
     + section('try','01 / 押して確かめる','一つ入れると、<br>ほかの表がそろって変わります。',TRY)
-    + section('voice','02 / ご感想','使っている方から、<br class="mobile-break">いただいた言葉です。',voice,true)
+    + section('voice','02 / ご感想','使っている施設から、<br class="mobile-break">いただいた言葉です。',voice,true)
     + section('gain','03 / できるようになった事','紙からアプリにして、<br>できるようになった事。',gain)
     + section('screens','04 / 使っている画面','入れる所と、並ぶ表。',shots,true)
     + section('all-screens','05 / つながっている画面','この施設の仕事に合わせた画面です。',screens)
