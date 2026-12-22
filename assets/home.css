@@ -418,6 +418,14 @@ details[open]>summary .disclosure-sign:after{transform:rotate(0deg)}
 .mihon-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
 @media(max-width:600px){.mihon-cta{padding:22px 20px}.mihon-actions{width:100%}.mihon-actions .button{width:100%}}
 
+/* 2026-12-22 04の最後に、連絡帳を入れる前と後の図（mae-ato.html）への入口 */
+.zu-cta{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:stretch;margin-top:40px;border-radius:8px;overflow:hidden;background:#fff;border:1px solid #dfe3d6;color:inherit;text-decoration:none}
+.zu-cta img{display:block;width:100%;height:100%;object-fit:cover}
+.zu-cta-ji{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px 30px;font-size:15px;line-height:1.9}
+.zu-cta-ji strong{font-size:22px;line-height:1.5}
+.zu-cta .button{align-self:flex-start;margin-top:8px}
+@media(max-width:760px){.zu-cta{grid-template-columns:1fr}.zu-cta-ji{padding:20px}.zu-cta .button{align-self:stretch}}
+/* 入口ここまで */
 /* 本質を前に（2026-09-28）：全体図・違い・実例 */
 .hero-map .system-map{position:absolute;inset:0;width:100%;height:100%}
 .system-map text{font-family:var(--sans);font-size:15px;font-weight:700;fill:var(--ink)}
